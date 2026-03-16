@@ -1,0 +1,20 @@
+name = "cloudflare_temp_email"
+main = "src/worker.ts"
+compatibility_date = "2026-03-16"
+compatibility_flags = ["nodejs_compat"]
+keep_vars = true
+
+[vars]
+PREFIX = "mail"
+DOMAINS = ["wuya.dpdns.org"]
+DEFAULT_DOMAINS = ["wuya.dpdns.org"]
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+ENABLE_CHECK_JUNK_MAIL = false
+# NOTE: set JWT_SECRET via --var for deploy so it doesn't land in this file.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-email-db-1773653438"
+database_id = "48b29898-861f-4df5-92d9-88c7b0c3d2fb"
